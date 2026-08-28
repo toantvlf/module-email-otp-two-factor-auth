@@ -2,7 +2,7 @@
     "name": "tvtcommerce/module-email-otp-two-factor-auth",
     "description": "Adds \"Email OTP\" as a selectable Two-Factor Authentication provider inside Magento core's own Magento_TwoFactorAuth framework — admins receive a 6-digit code by email instead of using a TOTP app like Google Authenticator.",
     "type": "magento2-module",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "license": "MIT",
     "authors": [
         {
@@ -12,21 +12,26 @@
     ],
     "require": {
         "php": ">=8.1",
-        "magento/framework": "*",
-        "magento/module-backend": "*",
-        "magento/module-config": "*",
-        "magento/module-two-factor-auth": "*",
-        "magento/module-user": "*",
-        "magento/module-email": "*",
-        "magento/module-store": "*"
+        "magento/framework": ">=103.0.8",
+        "magento/module-backend": ">=102.0.8",
+        "magento/module-config": ">=101.2.8",
+        "magento/module-two-factor-auth": ">=1.1.7",
+        "magento/module-user": ">=101.2.8",
+        "magento/module-email": ">=101.1.8",
+        "magento/module-store": ">=101.1.8"
     },
     "autoload": {
-        "files": ["registration.php"],
+        "files": [
+            "registration.php"
+        ],
         "psr-4": {
             "TVTCommerce\\EmailOtpTwoFactorAuth\\": ""
         }
     },
     "archive": {
-        "exclude": ["/tests", "/.gitignore"]
+        "exclude": [
+            "/tests",
+            "/.gitignore"
+        ]
     }
 }
