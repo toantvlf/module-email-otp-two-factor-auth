@@ -18,7 +18,7 @@ namespace TVTCommerce\EmailOtpTwoFactorAuth\Model\Otp;
  * (Model\Otp\OtpCodeManager::verifyAndConsume()) must never treat anything other than
  * OtpVerificationOutcome::VALID as success.
  */
-final class OtpCodeVerifier
+class OtpCodeVerifier
 {
     /**
      * Once a stored code has accumulated this many failed attempts, it is treated as locked

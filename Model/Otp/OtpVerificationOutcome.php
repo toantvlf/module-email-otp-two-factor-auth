@@ -11,7 +11,7 @@ namespace TVTCommerce\EmailOtpTwoFactorAuth\Model\Otp;
  * Every non-VALID outcome means "deny access" — see OtpCodeManager::verifyAndConsume(), which is
  * the only caller and always fails closed on LOCKED/EXPIRED/MISMATCH.
  */
-final class OtpVerificationOutcome
+class OtpVerificationOutcome
 {
     public const VALID = 'valid';
     public const EXPIRED = 'expired';

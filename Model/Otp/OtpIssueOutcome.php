@@ -8,7 +8,7 @@ namespace TVTCommerce\EmailOtpTwoFactorAuth\Model\Otp;
  * Model\Provider\Engine\EmailOtp::issueCodeForAuthPage() / resendCode() and consumed by the
  * Auth\Index / Auth\ResendPost controllers to decide what to show the admin.
  */
-final class OtpIssueOutcome
+class OtpIssueOutcome
 {
     /** A new code was generated and the email was sent successfully. */
     public const SENT = 'sent';
