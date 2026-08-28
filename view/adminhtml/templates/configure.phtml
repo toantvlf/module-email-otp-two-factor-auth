@@ -1,0 +1,50 @@
+<?php
+/**
+ * "Enable Email OTP?" confirmation page content. The button below POSTs to
+ * tvtemailotp/configure/post (see view/adminhtml/web/js/auth.js's bindConfigureForm()) — GET on
+ * this page (Controller\Adminhtml\Configure\Index) never activates anything by itself.
+ *
+ * @var \TVTCommerce\EmailOtpTwoFactorAuth\Block\Configure $block
+ */
+
+$jsConfig = [
+    'confirmUrl' => $block->getConfirmUrl(),
+];
+?>
+<div class="tvt-email-otp" id="tvt-email-otp-configure-container">
+    <fieldset class="admin__fieldset">
+        <legend class="admin__legend">
+            <span><?= $block->escapeHtml(__('Enable Email OTP Two-Factor Authentication?')) ?></span>
+        </legend>
+        <br/>
+
+        <p class="tvt-email-otp-hint">
+            <?= $block->escapeHtml(__(
+                'A 6-digit verification code will be emailed to your registered admin email '
+                . 'address every time you sign in. Make sure you have access to that inbox '
+                . 'before continuing.'
+            )) ?>
+        </p>
+
+        <div id="tvt-email-otp-configure-message" class="tvt-email-otp-message" role="alert" hidden="hidden"></div>
+
+        <div class="form-actions">
+            <div class="actions">
+                <button type="button" class="action-login action-primary" id="tvt-email-otp-configure-confirm">
+                    <span><?= $block->escapeHtml(__('Enable Email OTP')) ?></span>
+                </button>
+            </div>
+        </div>
+    </fieldset>
+</div>
+
+<script type="text/x-magento-init">
+{
+    "#tvt-email-otp-configure-container": {
+        "TVTCommerce_EmailOtpTwoFactorAuth/js/configure": <?= /* @noEscape */ json_encode(
+            $jsConfig,
+            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
+        ) ?>
+    }
+}
+</script>

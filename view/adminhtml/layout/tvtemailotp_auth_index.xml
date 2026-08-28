@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="admin_login"/>
+    <update handle="tfa_screen"/>
+
+    <head>
+        <css src="Magento_TwoFactorAuth::css/auth.css"/>
+        <css src="TVTCommerce_EmailOtpTwoFactorAuth::css/email-otp.css"/>
+    </head>
+
+    <body>
+        <referenceContainer name="login.content">
+            <block class="TVTCommerce\EmailOtpTwoFactorAuth\Block\Auth" name="content"
+                   template="TVTCommerce_EmailOtpTwoFactorAuth::auth.phtml"/>
+
+            <block class="Magento\TwoFactorAuth\Block\ChangeProvider" name="change-provider"
+                   template="Magento_TwoFactorAuth::tfa/change_provider.phtml">
+                <arguments>
+                    <argument name="provider" xsi:type="string">email_otp</argument>
+                    <argument name="jsLayout" xsi:type="array">
+                        <item name="components" xsi:type="array">
+                            <item name="tfa-change-provider" xsi:type="array">
+                                <item name="component" xsi:type="string">Magento_TwoFactorAuth/js/change_provider</item>
+                            </item>
+                        </item>
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

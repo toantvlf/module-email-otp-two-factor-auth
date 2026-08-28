@@ -1,0 +1,80 @@
+<?php
+/**
+ * Code-entry page content — deliberately plain HTML/JS (no knockout/uiComponent), unlike core's
+ * Magento_TwoFactorAuth::tfa/provider/auth.phtml. See view/adminhtml/web/js/auth.js for the
+ * jQuery-based submit/resend handlers (jQuery's $.post() sets X-Requested-With automatically,
+ * which is what lets Magento's CsrfValidator skip the form_key check for this AJAX POST — see
+ * Magento\Framework\App\Request\CsrfValidator::validateRequest()).
+ *
+ * @var \TVTCommerce\EmailOtpTwoFactorAuth\Block\Auth $block
+ */
+
+$jsConfig = [
+    'verifyUrl' => $block->getVerifyUrl(),
+    'resendUrl' => $block->getResendUrl(),
+    'successUrl' => $block->getSuccessUrl(),
+];
+?>
+<div class="tvt-email-otp" id="tvt-email-otp-container">
+    <form id="tvt-email-otp-form" method="post" novalidate="novalidate">
+        <fieldset class="admin__fieldset">
+            <legend class="admin__legend">
+                <span><?= $block->escapeHtml(__('Email OTP — Enter Verification Code')) ?></span>
+            </legend>
+            <br/>
+
+            <p class="tvt-email-otp-hint">
+                <?= $block->escapeHtml(__(
+                    'We\'ve emailed a 6-digit code to your registered admin email address. '
+                    . 'It expires in 10 minutes and can only be used once.'
+                )) ?>
+            </p>
+
+            <div class="admin__field _required field-tfa_code">
+                <label for="tfa_code" class="admin__field-label">
+                    <span><?= $block->escapeHtml(__('Verification code')) ?></span>
+                </label>
+                <div class="admin__field-control">
+                    <input
+                        id="tfa_code"
+                        name="tfa_code"
+                        type="text"
+                        class="admin__control-text"
+                        autocomplete="one-time-code"
+                        inputmode="numeric"
+                        pattern="[0-9]*"
+                        maxlength="6"
+                        autofocus="autofocus"
+                        placeholder="<?= $block->escapeHtmlAttr(__('6-digit code')) ?>"
+                    />
+                </div>
+            </div>
+
+            <div id="tvt-email-otp-message" class="tvt-email-otp-message" role="alert" hidden="hidden"></div>
+
+            <div class="form-actions">
+                <div class="actions">
+                    <button type="submit" class="action-login action-primary" id="tvt-email-otp-submit">
+                        <span><?= $block->escapeHtml(__('Confirm')) ?></span>
+                    </button>
+                </div>
+                <div class="tvt-email-otp-resend-row">
+                    <button type="button" id="tvt-email-otp-resend" class="tvt-email-otp-resend-link">
+                        <span><?= $block->escapeHtml(__('Resend code')) ?></span>
+                    </button>
+                </div>
+            </div>
+        </fieldset>
+    </form>
+</div>
+
+<script type="text/x-magento-init">
+{
+    "#tvt-email-otp-container": {
+        "TVTCommerce_EmailOtpTwoFactorAuth/js/auth": <?= /* @noEscape */ json_encode(
+            $jsConfig,
+            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
+        ) ?>
+    }
+}
+</script>

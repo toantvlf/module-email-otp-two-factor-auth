@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!--
+        Merges our provider into Magento_TwoFactorAuth's own ProviderPoolInterface array (see
+        vendor/magento/module-two-factor-auth/etc/di.xml's own <type name="...ProviderPoolInterface">
+        block, which lists google/duo_security/authy/u2fkey the exact same way) — Magento's
+        ObjectManager merges "arguments" arrays declared for the same <type> across every
+        module's di.xml by array key, additively, so this does not touch core's own entries.
+        Once merged in, "email_otp" automatically becomes a selectable option in core's own
+        "Providers to use" system config field (Stores > Configuration > Security > 2FA >
+        General), with no system.xml of our own needed.
+    -->
+    <type name="Magento\TwoFactorAuth\Api\ProviderPoolInterface">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <!-- Parameter "name" must be the same as defined in virtualType "code" parameter -->
+                <item name="email_otp" xsi:type="object">TVTCommerce\EmailOtpTwoFactorAuth\Model\Provider\EmailOtp</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!--
+        Copies the exact virtualType shape of core's own
+        Magento\TwoFactorAuth\Model\Provider\Google (see vendor/magento/module-two-factor-auth/
+        etc/di.xml) — Magento\TwoFactorAuth\Model\Provider is a generic, fully-parameterized
+        class; we don't write our own Provider class, only supply our own engine + labels/routes.
+    -->
+    <virtualType name="TVTCommerce\EmailOtpTwoFactorAuth\Model\Provider\EmailOtp"
+                 type="Magento\TwoFactorAuth\Model\Provider">
+        <arguments>
+            <argument name="engine" xsi:type="object">TVTCommerce\EmailOtpTwoFactorAuth\Model\Provider\Engine\EmailOtp</argument>
+            <argument name="code" xsi:type="string">email_otp</argument>
+            <argument name="name" xsi:type="string">Email OTP</argument>
+            <argument name="icon" xsi:type="string">TVTCommerce_EmailOtpTwoFactorAuth::images/email_otp.png</argument>
+            <argument name="configureAction" xsi:type="string">tvtemailotp/configure/index</argument>
+            <argument name="authAction" xsi:type="string">tvtemailotp/auth/index</argument>
+            <argument name="extraActions" xsi:type="array">
+                <!--
+                    URL segments are case-sensitive against the controller class name via
+                    ucfirst() — e.g. "resendPost" resolves to class "ResendPost" (only the first
+                    character gets capitalized by Magento's router, the rest is taken verbatim
+                    from the URL). "resendpost" would instead resolve to class "Resendpost" and
+                    404 against our actual ResendPost.php. Verified against core's own
+                    Authpost.php/Configurepost.php, which use all-lowercase single-word class
+                    names to match their all-lowercase URLs — ours use PascalCase multi-word
+                    class names, so the URLs below deliberately use matching camelCase.
+                -->
+                <item name="configurepost" xsi:type="string">tvtemailotp/configure/post</item>
+                <item name="authpost" xsi:type="string">tvtemailotp/auth/post</item>
+                <item name="resendpost" xsi:type="string">tvtemailotp/auth/resendPost</item>
+            </argument>
+            <argument name="canReset" xsi:type="boolean">true</argument>
+        </arguments>
+    </virtualType>
+</config>

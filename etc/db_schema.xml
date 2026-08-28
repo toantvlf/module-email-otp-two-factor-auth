@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <!--
+        One active OTP per admin user (user_id is the primary key — a new code overwrites the
+        previous row via insertOnDuplicate rather than accumulating history; see
+        Model\Otp\OtpCodeManager). code_hash/salt never store the raw 6-digit code — see
+        Model\Otp\OtpCodeVerifier for the hash_equals()-based comparison this protects.
+    -->
+    <table name="tvt_email_otp_code" resource="default" engine="innodb"
+           comment="TVT Email OTP Two-Factor Auth — one pending OTP per admin user">
+        <column xsi:type="int" name="user_id" unsigned="true" nullable="false" identity="false"
+                comment="Admin User ID (FK to admin_user.user_id)"/>
+        <column xsi:type="varchar" name="code_hash" nullable="false" length="64"
+                comment="SHA-256 hex digest of the code + salt — never the raw code"/>
+        <column xsi:type="varchar" name="salt" nullable="false" length="32"
+                comment="Per-code random hex salt used when hashing code_hash"/>
+        <column xsi:type="datetime" name="expires_at" nullable="false" comment="Code Expires At (UTC)"/>
+        <column xsi:type="smallint" name="attempts" unsigned="true" nullable="false" default="0"
+                comment="Failed Verify Attempts — code is locked once this reaches OtpCodeVerifier::MAX_ATTEMPTS"/>
+        <column xsi:type="datetime" name="last_resend_at" nullable="true"
+                comment="Last time a code email was actually sent — backs the 30s resend throttle"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP"
+                on_update="true" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="user_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="TVT_EMAIL_OTP_CODE_USER_ID_ADMIN_USER_USER_ID"
+                    table="tvt_email_otp_code" column="user_id" referenceTable="admin_user"
+                    referenceColumn="user_id" onDelete="CASCADE"/>
+    </table>
+</schema>

@@ -1,0 +1,43 @@
+.tvt-email-otp-hint {
+    color: #6b6b6b;
+    font-size: 1.3rem;
+    margin: 0 0 1.5rem;
+}
+
+.tvt-email-otp-message {
+    margin: 0 0 1.5rem;
+    padding: 0.8rem 1rem;
+    border-radius: 2px;
+    background: #fdf0d5;
+    color: #6f4400;
+    font-size: 1.2rem;
+}
+
+.tvt-email-otp-message-error {
+    background: #fae5e5;
+    color: #e02b27;
+}
+
+.tvt-email-otp-resend-row {
+    margin-top: 1rem;
+}
+
+.tvt-email-otp-resend-link {
+    background: none;
+    border: none;
+    color: #007bdb;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0;
+    text-decoration: underline;
+}
+
+.tvt-email-otp-resend-link:hover {
+    color: #004f8c;
+}
+
+.tvt-email-otp-resend-link:disabled {
+    color: #999999;
+    cursor: default;
+    text-decoration: none;
+}
